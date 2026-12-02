@@ -1,0 +1,25 @@
+# Escenario 1: Control de Temperatura en Autoclave de Alimentos (Sensor MAX31855)
+
+def controlar_temperatura_autoclave(temperatura: float, sistema_activo: bool = True) -> tuple[bool, str]:
+    """Simula la lógica de control para el proceso de esterilización en autoclave."""
+    if temperatura > 130.0:
+        print(f"[ALERTA CRÍTICA] Temperatura de {temperatura}°C supera el límite de seguridad (130°C). Parada de emergencia.")
+        sistema_activo = False
+        estado = "PARADA_EMERGENCIA"
+    elif temperatura < 115.0:
+        print(f"Estado: Calentando autoclave ({temperatura}°C). Enciende resistencia (+2°C).")
+        estado = "CALENTANDO"
+    elif 115.0 <= temperatura <= 121.0:
+        print(f"Estado: Fase estable de esterilización ({temperatura}°C).")
+        estado = "ESTERILIZACION"
+    else:
+        print(f"Estado: Enfriamiento activo ({temperatura}°C). Activa válvula de alivio.")
+        estado = "ENFRIAMIENTO"
+        
+    return sistema_activo, estado
+
+
+if __name__ == "__main__":
+    controlar_temperatura_autoclave(100.0)
+    controlar_temperatura_autoclave(118.0)
+    controlar_temperatura_autoclave(135.0)
