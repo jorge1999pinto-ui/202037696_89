@@ -1,0 +1,38 @@
+# Escenario 1: Diccionario Anidado Corregido (Sensor BME680 - Protocolo I2C)
+
+mapa_bme680 = {
+    "0x60": {
+        "status": True,
+        "calib_val": 12,
+        "limit": 100
+    },
+    "0x61": {
+        "status": True,
+        "calib_val": 55,
+        "limit": 200
+    },
+    "0x62": {
+        "status": False,
+        "calib_val": 88,
+        "limit": 90
+    }
+}
+
+
+def consultar_registro(direccion_hex: str) -> None:
+    """Acceso seguro a memoria I2C evitando excepciones KeyError mediante .get()"""
+    registro = mapa_bme680.get(direccion_hex)
+    
+    if registro is not None:
+        print(f"\n[ÉXITO] Registro '{direccion_hex}' encontrado en la memoria I2C:")
+        print(f"  ├── Estado (status): {registro.get('status')}")
+        print(f"  ├── Calibración (calib_val): {registro.get('calib_val')}")
+        print(f"  └── Límite (limit): {registro.get('limit')}")
+    else:
+        print(f"\n[ADVERTENCIA] La dirección '{direccion_hex}' NO existe en la memoria del BME680.")
+
+
+if __name__ == "__main__":
+    print("=== SISTEMA DE CONSULTA SEGURA DE MEMORIA BME680 ===")
+    consultar_registro("0x60")
+    consultar_registro("0x99")
